@@ -27,8 +27,8 @@ const Menubar = () => {
             src={assets.logo}
             alt=""
             className="mx-4"
-            height={48}
-            width={48}
+            height={58}
+            width={68}
           />
         </Link>
         <button
