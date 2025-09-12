@@ -5,3 +5,35 @@
 .dropdown-menu li {
     cursor: pointer;
 }
+
+/* .navbar {
+  position: sticky !important; 
+  top: 0;
+  z-index: 1050;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+ */
+
+
+.navbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 1050;
+  background-color: rgba(255, 255, 255, 1); /* solid white at top */
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* When scrolled */
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.85); /* semi-transparent */
+  backdrop-filter: blur(8px); /* nice glass effect */
+}
+
+.active {
+  color: tomato !important;
+}
+
+.dropdown-menu li {
+  cursor: pointer;
+}

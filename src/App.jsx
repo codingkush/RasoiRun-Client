@@ -16,7 +16,7 @@ import { StoreContext } from "./context/StoreContext";
 const App = () => {
   const { token } = useContext(StoreContext);
   return (
-    <div>
+    <div className="app_con">
       <Menubar />
       <ToastContainer />
       <Routes>

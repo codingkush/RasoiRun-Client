@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { fetchFoodDetails } from "../../service/foodService";
 import { toast } from "react-toastify";
 import { StoreContext } from "../../context/StoreContext";
+// import './FoodDetails.css';
 
 const FoodDetails = () => {
   const { id } = useParams();

@@ -15,11 +15,13 @@ export const StoreContextProvider = (props) => {
   const [token, setToken] = useState("");
 
   const increaseQty = async (foodId) => {
+    if (!token) return; // don't call API without token
     setQuantities((prev) => ({ ...prev, [foodId]: (prev[foodId] || 0) + 1 }));
     await addToCart(foodId, token);
   };
 
   const decreaseQty = async (foodId) => {
+    if (!token) return; // don't call API without token
     setQuantities((prev) => ({
       ...prev,
       [foodId]: prev[foodId] > 0 ? prev[foodId] - 1 : 0,

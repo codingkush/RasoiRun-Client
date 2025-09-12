@@ -1,12 +1,36 @@
-.header {
+
+   .header {
+  padding: 5rem;
+  margin-bottom: 1rem;
+  border-radius: 0.3rem;
+  margin-top: 0.25rem;
+  color: white;
+
+  /* Dark on left → Light on right */
+  background-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.7),   /* left: darker black */
+      rgba(0, 0, 0, 0.2)    /* right: lighter black */
+    ),
+    url("../../assets/header.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* old css */
+
+/* .header {
     padding: 5rem;
     margin-bottom: 1rem;
     border-radius: 0.3rem;
     margin-top: 0.25rem;
     color: white;
-    background-image: url("../../assets/header.png");
+    background-image: url("../../assets/header.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
-  
+   */

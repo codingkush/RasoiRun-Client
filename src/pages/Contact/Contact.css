@@ -1,4 +1,4 @@
-.contact-form {
+/* .contact-form {
     background-color: #f8f9fa;
     border-radius: 20px;
 }
@@ -7,4 +7,49 @@
     border-radius: 10px;
     padding: 12px;
     border: 2px solid #e9ecef;
+} */
+
+
+.contact-section {
+  background-color: #fdfdfd;
+}
+
+.contact-form {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.contact-title {
+  font-weight: 700;
+  color: #333;
+}
+
+.custom-input {
+  border-radius: 10px;
+  padding: 12px;
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease-in-out;
+}
+
+.custom-input:focus {
+  border-color: #ff6f61; /* coral/orangish */
+  box-shadow: 0 0 6px rgba(255, 111, 97, 0.3);
+  outline: none;
+}
+
+/* 🔹 Simple solid color button (blue with pink hover) */
+.custom-btn {
+  background-color: #007bff; /* blue */
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.custom-btn:hover {
+  background-color: #ff6f61; /* coral/orange */
+  transform: translateY(-2px);
 }
