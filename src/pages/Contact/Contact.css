@@ -11,13 +11,60 @@
 
 
 .contact-section {
-  background-color: #fdfdfd;
+  /* CHANGED: red → orange gradient background for Contact section */
+  background: linear-gradient(135deg, #ff4e50 0%, #ff8a00 100%); /* red to orange */
+  color: #fff;
+  /* ADDED: make contact section fill the viewport but account for the navbar height so no scrollbar appears
+    Subtracting 80px (approx navbar height). Adjust this value if your navbar differs. */
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ADDED: increase bottom padding so the white form doesn't touch the bottom edge */
+  padding: 40px 0 80px 0; /* top right bottom left */
+  /* ADDED: include padding in the element's height calculation to avoid scrollbar */
+  box-sizing: border-box;
+  /* ensure full width so background reaches edges and no horizontal gap appears */
+  width: 100%;
 }
 
 .contact-form {
-  background-color: #ffffff;
+  /* KEEP: white form but slightly translucent so it stands out over the colorful bg */
+  background-color: rgba(255,255,255,0.95);
   border-radius: 20px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* credit text positioned bottom-right of the contact section */
+.contact-credit {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  color: rgba(255,255,255,0.85);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ensure contact-section is positioned relative so absolute child is anchored */
+.contact-section { position: relative; }
+
+/* link styling for credit area */
+.contact-credit .credit-links {
+  margin-left: 8px;
+}
+.contact-credit a {
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  margin: 0 6px;
+  font-weight: 600;
+}
+.contact-credit a:hover {
+  text-decoration: underline;
+  opacity: 0.95;
+}
+.contact-credit .sep {
+  margin: 0 6px;
+  color: rgba(255,255,255,0.75);
 }
 
 .contact-title {

@@ -14,6 +14,33 @@ section {
   transform: scale(1.03);
 }
 
+/* ADDED: gradient frame around food image with subtle hover lift */
+.img-frame {
+  display: inline-block;
+  padding: 3px; /* reduced border thickness - lighter, less prominent */
+  border-radius: 20px; /* outer radius */
+  /* lighter/softer gradient for subtle effect */
+  background: linear-gradient(135deg, rgba(255,78,80,0.75) 0%, rgba(255,138,0,0.75) 100%);
+  box-shadow: 0 6px 12px rgba(255,102,68,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.img-frame img {
+  display: block;
+  border-radius: 16px; /* inner image radius */
+  width: 100%;
+  height: auto;
+}
+.img-frame:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 24px rgba(255,102,68,0.12);
+}
+
+/* optional soft inner glow when focused for accessibility */
+.img-frame:focus-within {
+  outline: 2px solid rgba(255,138,0,0.18);
+  outline-offset: 3px;
+}
+
 .display-5 {
   color: #2e2e2e;
   font-weight: 600;

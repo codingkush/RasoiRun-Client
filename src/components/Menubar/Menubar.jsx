@@ -4,10 +4,23 @@ import "./Menubar.css";
 import { assets } from "../../assets/assets";
 import { Link, useNavigate } from "react-router-dom";
 import { StoreContext } from "../../context/StoreContext";
+import { useLocation } from "react-router-dom";
 
-const Menubar = () => {
+const Menubar = ({ isContact }) => {
   const [active, setActive] = useState("home");
-  const [scrolled, setScrolled] = useState(false); // ⬅️ new state
+  // Initialize `scrolled` true on non-contact pages so blur/background matches Home on Explore
+  const [scrolled, setScrolled] = useState(!isContact);
+  const location = useLocation();
+
+  // ADDED: derive active tab from current pathname so navbar reflects route (e.g., Explore page shows Explore active)
+  useEffect(() => {
+    const path = location.pathname;
+    if (path === "/") setActive("home");
+    else if (path.startsWith("/explore")) setActive("explore");
+    else if (path.startsWith("/contact")) setActive("contact-us");
+    else if (path.startsWith("/food")) setActive("");
+    else setActive("");
+  }, [location.pathname]);
   const { quantities, token, setToken, setQuantities } =
     useContext(StoreContext);
 
@@ -38,8 +51,17 @@ const Menubar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // ADDED: when route changes (isContact or pathname), ensure non-contact pages display the scrolled/blur style immediately
+  useEffect(() => {
+    setScrolled(!isContact);
+  }, [isContact, location.pathname]);
+
+  // If not on contact page, make navbar fixed to top so it stays visible
+  const fixedClass = isContact ? "" : "fixed-top";
+  // Ensure non-contact pages always show the 'scrolled' (blurred) style so the navbar looks the same as Home
+  const scrolledClass = !isContact || scrolled;
   return (
-    <nav className={`navbar navbar-expand-lg ${scrolled ? "scrolled" : ""}`}>
+    <nav className={`navbar navbar-expand-lg ${fixedClass} ${scrolledClass ? "scrolled" : ""}`}>
       <div className="container">
         <Link to="/">
           <img

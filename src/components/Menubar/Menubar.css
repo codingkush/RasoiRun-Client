@@ -16,7 +16,8 @@
  */
 
 
-.navbar {
+.navbar:not(.fixed-top) {
+  /* keep sticky behavior when navbar is not explicitly fixed */
   position: sticky !important;
   top: 0;
   z-index: 1050;

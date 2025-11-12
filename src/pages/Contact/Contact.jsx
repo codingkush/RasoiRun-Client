@@ -50,6 +50,15 @@ const Contact = () => {
           </div>
         </div>
       </div>
+      {/* ADDED: small bottom-right credit/attribution with links */}
+      <div className="contact-credit">
+        © 2025 RasoiRun — Kush Gupta
+        <span className="credit-links"> 
+          <a href="https://www.linkedin.com/in/mekushgupta/" target="_blank" rel="noopener noreferrer" aria-label="Kush Gupta LinkedIn">LinkedIn</a>
+          <span className="sep">•</span>
+          <a href="https://github.com/codingkush" target="_blank" rel="noopener noreferrer" aria-label="Kush Gupta GitHub">GitHub</a>
+        </span>
+      </div>
     </section>
   );
 };

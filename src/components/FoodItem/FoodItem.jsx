@@ -6,11 +6,23 @@ import "./FoodItem.css";
 const FoodItem = ({ name, description, id, imageUrl, price }) => {
   const { increaseQty, decreaseQty, quantities } = useContext(StoreContext);
 
+  // ADDED: data URL placeholder used as fallback when image fails to load (no new asset file needed)
+  const PLACEHOLDER_SVG =
+    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="%23e9ecef"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23999" font-size="20">Image not available</text></svg>';
+
+  const handleImgError = (e) => {
+    // prevent infinite loop if placeholder also errors
+    if (e?.target?.dataset?.errored) return;
+    e.target.dataset.errored = "true";
+    e.target.src = PLACEHOLDER_SVG;
+  };
+
   return (
     <div className="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-flex justify-content-center">
       <div className="food-card">
         <Link to={`/food/${id}`}>
-          <img src={imageUrl} alt={name} className="food-img" />
+          {/* ADDED: onError fallback to show placeholder SVG when backend image missing or blocked */}
+          <img src={imageUrl} alt={name} className="food-img" onError={handleImgError} />
         </Link>
 
         <div className="food-body">

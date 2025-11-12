@@ -25,6 +25,7 @@
   transition: transform 0.3s ease;
 }
 
+
 .food-card:hover .food-img {
   transform: scale(1.05);
 }
@@ -220,7 +221,6 @@
   background: #f8f9fa;
   padding: 12px 15px;
   border-top: 1px solid #eee;
-  min-height: 56px; /* 👈 fixes height jump */
 }
 
 /* Add to cart button */

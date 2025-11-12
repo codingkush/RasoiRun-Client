@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { fetchFoodDetails } from "../../service/foodService";
 import { toast } from "react-toastify";
 import { StoreContext } from "../../context/StoreContext";
-// import './FoodDetails.css';
+import './FoodDetails.css';
 
 const FoodDetails = () => {
   const { id } = useParams();
@@ -34,11 +34,14 @@ const FoodDetails = () => {
       <div className="container px-4 px-lg-5 my-5">
         <div className="row gx-4 gx-lg-5 align-items-center">
           <div className="col-md-6">
-            <img
-              className="card-img-top mb-5 mb-md-0"
-              src={data.imageUrl}
-              alt="..."
-            />
+            {/* ADDED: wrapped image in .img-frame to apply gradient border and hover effects */}
+            <div className="img-frame">
+              <img
+                className="card-img-top mb-5 mb-md-0"
+                src={data.imageUrl}
+                alt={data.name || 'Food image'}
+              />
+            </div>
           </div>
           <div className="col-md-6">
             <div className="fs-5 mb-1">

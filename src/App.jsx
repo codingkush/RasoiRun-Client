@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import { useLocation } from "react-router-dom";
 import Menubar from "./components/Menubar/Menubar";
 import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home/Home";
@@ -15,9 +16,12 @@ import { StoreContext } from "./context/StoreContext";
 
 const App = () => {
   const { token } = useContext(StoreContext);
+  const location = useLocation();
+  const isContact = location.pathname === "/contact";
   return (
-    <div className="app_con">
-      <Menubar />
+    // ADDED: apply padding when navbar is fixed on non-contact pages
+    <div className={`app_con ${!isContact ? "with-fixed-navbar" : ""}`}>
+      <Menubar isContact={isContact} />
       <ToastContainer />
       <Routes>
         <Route path="/" element={<Home />} />
